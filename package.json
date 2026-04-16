@@ -1,0 +1,23 @@
+{
+  "name": "qqmeeting-hab",
+  "version": "1.0.0",
+  "description": "腾讯会议通讯录自动导入系统",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "npm run dev --workspace=packages/frontend",
+    "dev:backend": "npm run dev --workspace=packages/backend",
+    "build": "npm run build --workspace=packages/frontend && npm run build --workspace=packages/backend",
+    "build:frontend": "npm run build --workspace=packages/frontend",
+    "build:backend": "npm run build --workspace=packages/backend",
+    "lint": "npm run lint --workspace=packages/frontend && npm run lint --workspace=packages/backend",
+    "test": "npm run test --workspace=packages/backend",
+    "clean": "rm -rf node_modules packages/frontend/node_modules packages/backend/node_modules packages/frontend/dist packages/backend/dist"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
